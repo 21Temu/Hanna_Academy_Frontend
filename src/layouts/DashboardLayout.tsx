@@ -233,11 +233,9 @@ export default function DashboardLayout({ role, navItems }: { role: 'student' | 
               <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-tr from-blue-600 to-indigo-600 text-white shadow-lg">
                 <GraduationCap className="h-6 w-6" />
               </div>
-              {!isCollapsed && (
-                <div className="min-w-0 hidden lg:block">
-                  <h2 className="truncate text-base font-black text-slate-900">{role === 'teacher' ? 'Hanna' : 'Student'}<span className="text-blue-600">Portal</span></h2>
-                </div>
-              )}
+              <div className={`min-w-0 ${isCollapsed ? 'lg:hidden' : ''}`}>
+                <h2 className="truncate text-base font-black text-slate-900">{role === 'teacher' ? 'Hanna' : 'Student'}<span className="text-blue-600">Portal</span></h2>
+              </div>
             </Link>
             <button onClick={() => setIsCollapsed(!isCollapsed)} className="hidden lg:flex text-slate-400 hover:text-blue-600">
               {isCollapsed ? <PanelLeftOpen size={20} /> : <PanelLeftClose size={20} />}
@@ -252,7 +250,7 @@ export default function DashboardLayout({ role, navItems }: { role: 'student' | 
             return (
               <Link key={item.path} to={item.path} onClick={() => setMobileOpen(false)} className={`flex items-center gap-3 rounded-2xl py-3 text-xs font-bold transition-all ${isCollapsed ? 'lg:justify-center px-2' : 'px-4'} ${active ? 'bg-blue-600 text-white shadow-md' : 'text-slate-600 hover:bg-slate-100'}`}>
                 <item.icon size={18} />
-                {!isCollapsed && <span className="hidden lg:block">{item.label}</span>}
+                <span className={isCollapsed ? 'lg:hidden' : ''}>{item.label}</span>
               </Link>
             );
           })}
@@ -261,7 +259,7 @@ export default function DashboardLayout({ role, navItems }: { role: 'student' | 
         <div className="p-4 border-t border-slate-100">
           <button onClick={handleLogout} className="flex items-center gap-3 w-full rounded-2xl p-3 text-xs font-bold text-red-500 hover:bg-red-50 transition-colors">
             <LogOut size={18} />
-            {!isCollapsed && <span className="hidden lg:block">Logout</span>}
+            <span className={isCollapsed ? 'lg:hidden' : ''}>Logout</span>
           </button>
         </div>
       </aside>
