@@ -6,10 +6,12 @@ import ThemeToggle from "../components/ThemeToggle";
 import { 
   BookOpen, 
   Video, 
-  ShieldCheck, 
+  ClipboardCheck,
   Sparkles, 
   ArrowRight, 
-  GraduationCap
+  GraduationCap,
+  UserRound,
+  Database
 } from "lucide-react";
 
 type HomepageStats = {
@@ -25,7 +27,7 @@ export default function Homepage() {
   useEffect(() => {
     let active = true;
 
-    axios.get<HomepageStats>(`${API_BASE_URL}/public/stats/`)
+    axios.get<HomepageStats>(`${API_BASE_URL}/public/stats/`, { timeout: 10000 })
       .then(({ data }) => {
         if (active) setStats(data);
       })
@@ -67,14 +69,19 @@ export default function Homepage() {
           </span>
         </Link>
 
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-3">
           <ThemeToggle />
-          <Link 
-            to="/login" 
-            className="group relative inline-flex items-center gap-2 px-6 py-2.5 rounded-full text-sm font-semibold text-white bg-slate-900 hover:bg-blue-600 transition-all duration-300 shadow-md hover:shadow-xl hover:shadow-blue-500/20"
+          <Link
+            to="/login"
+            className="rounded-full px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-100"
           >
-            <span>Sign In</span>
-            <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-300" />
+            Sign in
+          </Link>
+          <Link
+            to="/register"
+            className="hidden rounded-full bg-slate-900 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700 sm:inline-flex"
+          >
+            Get started
           </Link>
         </div>
       </nav>
@@ -85,7 +92,7 @@ export default function Homepage() {
         {/* Pill Badge */}
         <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blue-50 border border-blue-100 text-blue-700 text-xs font-bold tracking-wider uppercase mb-8 shadow-sm">
           <Sparkles className="w-4 h-4 text-blue-600 animate-pulse" />
-          <span>Welcome to the Future of Learning</span>
+          <span>An online learning platform</span>
         </div>
 
         {/* Hero Title */}
@@ -103,7 +110,7 @@ export default function Homepage() {
 
         {/* Subtitle */}
         <p className="text-lg md:text-xl text-slate-600 max-w-2xl mb-10 font-normal leading-relaxed">
-          Experience interactive live classes, personalized mentorship, and premium course materials engineered for real-world mastery.
+          Join courses, attend live lessons, access teacher-shared materials, and take exams in one learning space.
         </p>
 
         {/* Action Buttons */}
@@ -125,19 +132,28 @@ export default function Homepage() {
         </div>
 
         {/* Stats Strip */}
-        <div className="mt-16 pt-10 border-t border-slate-100 grid grid-cols-1 sm:grid-cols-3 gap-5 max-w-4xl w-full text-center" aria-live="polite">
-          {statCards.map(stat => (
-            <div key={stat.label} className="p-5 rounded-2xl bg-white/80 border border-slate-200 shadow-sm">
-              <div className="text-3xl font-black text-slate-900">
-                {stat.value === undefined ? "—" : new Intl.NumberFormat().format(stat.value)}
+        <div className="mt-16 w-full max-w-4xl border-t border-slate-100 pt-10">
+          <div className="mb-5 flex flex-wrap items-center justify-center gap-3 sm:justify-between">
+            <h2 className="text-sm font-bold uppercase tracking-wider text-slate-600">Hanna Academy totals</h2>
+            <span className="inline-flex items-center gap-2 rounded-full bg-blue-50 px-3 py-1.5 text-xs font-semibold text-blue-700">
+              <Database className="h-4 w-4" />
+              Counts from the database
+            </span>
+          </div>
+          <div className="grid grid-cols-1 gap-4 text-center sm:grid-cols-3" aria-live="polite">
+            {statCards.map(stat => (
+              <div key={stat.label} className="rounded-2xl border border-slate-200 bg-white/80 p-5 shadow-sm">
+                <div className="text-3xl font-black text-slate-900">
+                  {stat.value === undefined ? "—" : new Intl.NumberFormat().format(stat.value)}
+                </div>
+                <div className="mt-1 text-xs font-semibold uppercase tracking-wider text-slate-500">{stat.label}</div>
               </div>
-              <div className="text-xs font-semibold text-slate-500 uppercase tracking-wider mt-1">{stat.label}</div>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
         {statsUnavailable && (
           <p role="status" className="mt-3 text-sm text-slate-500">
-            Live statistics are temporarily unavailable.
+            Could not load platform totals. Check that the backend is running and connected to the expected database.
           </p>
         )}
 
@@ -154,7 +170,7 @@ export default function Homepage() {
               Take a quick look at the learning tools, courses, and live classes waiting for you.
             </p>
           </div>
-          <div className="rounded-[2rem] border border-slate-800 bg-gradient-to-br from-slate-950 via-indigo-950 to-blue-950 p-2 shadow-2xl shadow-indigo-200/60">
+          <div className="mx-auto max-w-xl rounded-[2rem] border border-slate-800 bg-gradient-to-br from-slate-950 via-indigo-950 to-blue-950 p-2 shadow-2xl shadow-indigo-200/60">
             <div className="relative aspect-video overflow-hidden rounded-[1.5rem] bg-black">
               <iframe
                 className="absolute inset-0 h-full w-full"
@@ -170,16 +186,16 @@ export default function Homepage() {
         </section>
       </main>
 
-      {/* Features Grid */}
+      {/* Platform features */}
       <section className="relative z-10 py-24 bg-slate-50/70 border-t border-slate-100">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
           
           <div className="text-center max-w-2xl mx-auto mb-16">
             <h2 className="text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight mb-4">
-              Everything You Need to Excel
+              A clear place to learn and teach
             </h2>
             <p className="text-slate-600 text-base">
-              A modern, high-performance platform crafted for interactive education and deep understanding.
+              Explore the tools already available in Hanna Academy.
             </p>
           </div>
 
@@ -194,7 +210,7 @@ export default function Homepage() {
                 Live Classes
               </h3>
               <p className="text-slate-600 leading-relaxed text-sm">
-                Crystal clear video and audio streams powered seamlessly by Jitsi Meet integration.
+                Join scheduled live video sessions with your teacher through integrated Jitsi rooms.
               </p>
             </div>
 
@@ -204,27 +220,97 @@ export default function Homepage() {
                 <BookOpen className="w-7 h-7" />
               </div>
               <h3 className="text-xl font-bold text-slate-900 mb-3 group-hover:text-indigo-600 transition-colors">
-                Curated Courses
+                Courses and Materials
               </h3>
               <p className="text-slate-600 leading-relaxed text-sm">
-                Access structured learning paths, premium study materials, and practical assignments.
+                Enroll in courses and access learning materials shared by your teachers.
               </p>
             </div>
 
             {/* Feature 3 */}
             <div className="group p-8 rounded-3xl bg-white border border-slate-200/80 shadow-sm hover:shadow-xl hover:border-emerald-300 transition-all duration-300 hover:-translate-y-1">
               <div className="w-14 h-14 rounded-2xl bg-emerald-50 border border-emerald-100 flex items-center justify-center text-emerald-600 mb-6 group-hover:bg-emerald-600 group-hover:text-white transition-all duration-300 shadow-sm">
-                <ShieldCheck className="w-7 h-7" />
+                <ClipboardCheck className="w-7 h-7" />
               </div>
               <h3 className="text-xl font-bold text-slate-900 mb-3 group-hover:text-emerald-600 transition-colors">
-                Secure Platform
+                Exams and Feedback
               </h3>
               <p className="text-slate-600 leading-relaxed text-sm">
-                Your data and interactive learning environment are protected with bank-grade security.
+                Take online exams, review your scores, and see feedback from your teacher.
               </p>
             </div>
 
           </div>
+        </div>
+      </section>
+
+      <section className="relative z-10 overflow-hidden bg-white py-24">
+        <div className="pointer-events-none absolute -right-20 top-0 h-72 w-72 rounded-full bg-blue-100/70 blur-3xl" />
+        <div className="relative mx-auto max-w-7xl px-6 lg:px-8">
+          <div className="mx-auto mb-14 max-w-2xl text-center">
+            <span className="inline-flex items-center gap-2 rounded-full border border-indigo-100 bg-indigo-50 px-4 py-2 text-xs font-bold uppercase tracking-wider text-indigo-700">
+              <Sparkles className="h-4 w-4" />
+              Getting started
+            </span>
+            <h2 className="mt-5 text-3xl font-extrabold tracking-tight text-slate-900 md:text-4xl">
+              Your learning journey, step by step
+            </h2>
+            <p className="mt-4 text-base leading-relaxed text-slate-600">
+              The platform brings your courses, live lessons, and assessments together.
+            </p>
+          </div>
+
+          <div className="grid gap-5 md:grid-cols-3">
+            {[
+              {
+                step: "01",
+                title: "Create your account",
+                description: "Register as a student or teacher and sign in to your portal.",
+                icon: UserRound,
+              },
+              {
+                step: "02",
+                title: "Join a course",
+                description: "Find your courses, review shared materials, and join scheduled live classes.",
+                icon: BookOpen,
+              },
+              {
+                step: "03",
+                title: "Learn and progress",
+                description: "Complete available exams and review your results and teacher feedback.",
+                icon: ClipboardCheck,
+              },
+            ].map(item => (
+              <article key={item.step} className="rounded-3xl border border-slate-200 bg-white p-7 shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
+                <div className="flex items-center justify-between">
+                  <span className="text-sm font-black tracking-widest text-blue-600">{item.step}</span>
+                  <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-blue-50 text-blue-600">
+                    <item.icon className="h-6 w-6" />
+                  </span>
+                </div>
+                <h3 className="mt-6 text-lg font-bold text-slate-900">{item.title}</h3>
+                <p className="mt-2 text-sm leading-6 text-slate-600">{item.description}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="relative z-10 px-6 pb-20 lg:px-8">
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-6 overflow-hidden rounded-[2rem] bg-gradient-to-r from-blue-700 via-indigo-700 to-violet-700 px-8 py-10 text-center shadow-xl shadow-indigo-200/60 md:flex-row md:px-12 md:text-left">
+          <div>
+            <h2 className="text-2xl font-extrabold text-white sm:text-3xl">Ready to get started?</h2>
+            <p className="mt-2 max-w-xl text-sm leading-6 text-blue-100">
+              Create an account to access courses, lessons, and assessments.
+            </p>
+          </div>
+          <Link
+            to="/register"
+            className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-white px-6 py-3.5 text-sm font-bold text-blue-700 transition hover:bg-blue-50"
+          >
+            Create an account
+            <ArrowRight className="h-4 w-4" />
+          </Link>
         </div>
       </section>
 
