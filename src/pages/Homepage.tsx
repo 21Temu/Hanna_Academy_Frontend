@@ -1,4 +1,7 @@
+import { useEffect, useState } from "react";
+import axios from "axios";
 import { Link } from "react-router-dom";
+import { API_BASE_URL } from "../api/client";
 import ThemeToggle from "../components/ThemeToggle";
 import { 
   BookOpen, 
@@ -9,7 +12,38 @@ import {
   GraduationCap
 } from "lucide-react";
 
+type HomepageStats = {
+  students: number;
+  courses: number;
+  exams: number;
+};
+
 export default function Homepage() {
+  const [stats, setStats] = useState<HomepageStats | null>(null);
+  const [statsUnavailable, setStatsUnavailable] = useState(false);
+
+  useEffect(() => {
+    let active = true;
+
+    axios.get<HomepageStats>(`${API_BASE_URL}/public/stats/`)
+      .then(({ data }) => {
+        if (active) setStats(data);
+      })
+      .catch(() => {
+        if (active) setStatsUnavailable(true);
+      });
+
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const statCards = [
+    { label: "Enrolled students", value: stats?.students },
+    { label: "Courses", value: stats?.courses },
+    { label: "Published exams", value: stats?.exams },
+  ];
+
   return (
     <div className="min-h-screen bg-white text-slate-900 font-sans selection:bg-brand-500 selection:text-white relative overflow-hidden">
       
@@ -91,24 +125,49 @@ export default function Homepage() {
         </div>
 
         {/* Stats Strip */}
-        <div className="mt-16 pt-10 border-t border-slate-100 grid grid-cols-2 md:grid-cols-4 gap-8 max-w-4xl w-full text-center">
-          <div className="p-4 rounded-2xl bg-slate-50/60 border border-slate-100/80">
-            <div className="text-3xl font-black text-slate-900">4.9/5</div>
-            <div className="text-xs font-semibold text-slate-500 uppercase tracking-wider mt-1">Student Satisfaction</div>
-          </div>
-          <div className="p-4 rounded-2xl bg-slate-50/60 border border-slate-100/80">
-            <div className="text-3xl font-black text-slate-900">99.9%</div>
-            <div className="text-xs font-semibold text-slate-500 uppercase tracking-wider mt-1">HD Stream Uptime</div>
-          </div>
-          <div className="p-4 rounded-2xl bg-slate-50/60 border border-slate-100/80">
-            <div className="text-3xl font-black text-slate-900">10K+</div>
-            <div className="text-xs font-semibold text-slate-500 uppercase tracking-wider mt-1">Enrolled Learners</div>
-          </div>
-          <div className="p-4 rounded-2xl bg-slate-50/60 border border-slate-100/80">
-            <div className="text-3xl font-black text-slate-900">100%</div>
-            <div className="text-xs font-semibold text-slate-500 uppercase tracking-wider mt-1">Interactive Sessions</div>
-          </div>
+        <div className="mt-16 pt-10 border-t border-slate-100 grid grid-cols-1 sm:grid-cols-3 gap-5 max-w-4xl w-full text-center" aria-live="polite">
+          {statCards.map(stat => (
+            <div key={stat.label} className="p-5 rounded-2xl bg-white/80 border border-slate-200 shadow-sm">
+              <div className="text-3xl font-black text-slate-900">
+                {stat.value === undefined ? "—" : new Intl.NumberFormat().format(stat.value)}
+              </div>
+              <div className="text-xs font-semibold text-slate-500 uppercase tracking-wider mt-1">{stat.label}</div>
+            </div>
+          ))}
         </div>
+        {statsUnavailable && (
+          <p role="status" className="mt-3 text-sm text-slate-500">
+            Live statistics are temporarily unavailable.
+          </p>
+        )}
+
+        <section className="mt-20 w-full max-w-5xl text-left">
+          <div className="mb-7 text-center">
+            <span className="inline-flex items-center gap-2 rounded-full border border-blue-100 bg-blue-50 px-4 py-2 text-xs font-bold uppercase tracking-wider text-blue-700">
+              <Video className="h-4 w-4" />
+              Platform tour
+            </span>
+            <h2 className="mt-5 text-3xl font-black tracking-tight text-slate-900 sm:text-4xl">
+              Get to know Hanna Academy
+            </h2>
+            <p className="mx-auto mt-3 max-w-2xl text-base leading-relaxed text-slate-600">
+              Take a quick look at the learning tools, courses, and live classes waiting for you.
+            </p>
+          </div>
+          <div className="rounded-[2rem] border border-slate-800 bg-gradient-to-br from-slate-950 via-indigo-950 to-blue-950 p-2 shadow-2xl shadow-indigo-200/60">
+            <div className="relative aspect-video overflow-hidden rounded-[1.5rem] bg-black">
+              <iframe
+                className="absolute inset-0 h-full w-full"
+                src="https://www.youtube-nocookie.com/embed/OHz0xIR8uwI?rel=0"
+                title="Hanna Academy platform introduction"
+                loading="lazy"
+                referrerPolicy="strict-origin-when-cross-origin"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowFullScreen
+              />
+            </div>
+          </div>
+        </section>
       </main>
 
       {/* Features Grid */}
