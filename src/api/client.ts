@@ -1,7 +1,9 @@
 import axios from 'axios';
 
+const API_BASE_URL = (import.meta.env.VITE_API_URL || 'http://localhost:8000/api').replace(/\/+$/, '');
+
 const api = axios.create({
-  baseURL: 'http://localhost:8000/api',
+  baseURL: API_BASE_URL,
 });
 
 api.interceptors.request.use((config) => {
@@ -21,7 +23,7 @@ api.interceptors.response.use(
       try {
         const refreshToken = localStorage.getItem('refresh_token');
         if (!refreshToken) throw new Error('No refresh token is available.');
-        const res = await axios.post('http://localhost:8000/api/token/refresh/', {
+        const res = await axios.post(`${API_BASE_URL}/token/refresh/`, {
           refresh: refreshToken,
         });
         localStorage.setItem('access_token', res.data.access);

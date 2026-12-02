@@ -1,4 +1,3 @@
-import React from "react";
 import { Link } from "react-router-dom";
 import ThemeToggle from "../components/ThemeToggle";
 import { 
@@ -7,11 +6,7 @@ import {
   ShieldCheck, 
   Sparkles, 
   ArrowRight, 
-  GraduationCap,
-  Star,
-  Users,
-  Award,
-  CheckCircle2
+  GraduationCap
 } from "lucide-react";
 
 export default function Homepage() {

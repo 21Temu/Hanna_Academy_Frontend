@@ -1,4 +1,3 @@
-import React from 'react';
 import { JitsiMeeting } from '@jitsi/react-sdk';
 import { PhoneOff, Video } from 'lucide-react';
 
@@ -55,7 +54,7 @@ export default function JitsiRoom({ roomName, displayName, onClose }: Props) {
             DISABLE_JOIN_LEAVE_NOTIFICATIONS: true,
             SHOW_JITSI_WATERMARK: false
           }}
-          userInfo={{ displayName }}
+          userInfo={{ displayName, email: '' }}
           onReadyToClose={onClose}
           getIFrameRef={(iframeRef) => {
             iframeRef.style.height = '100%';

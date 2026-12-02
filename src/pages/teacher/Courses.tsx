@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Plus, X, Loader2, BookMarked, Circle, CheckCircle, Users, Upload, FileText, Video } from 'lucide-react';
+import { Plus, X, Loader2, BookMarked, Circle, CheckCircle, Users, Upload, Video } from 'lucide-react';
 import api from '../../api/client';
 import JitsiRoom from '../../components/JitsiRoom';
 

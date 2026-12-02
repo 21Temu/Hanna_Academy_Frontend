@@ -5,7 +5,8 @@ export const handleOpenFile = async (fileUrl: string) => {
   try {
     // Fetch the file with the JWT token
     const response = await api.get(fileUrl, { responseType: 'blob' });
-    const blob = new Blob([response.data], { type: response.headers['content-type'] });
+    const contentType = response.headers['content-type'];
+    const blob = new Blob([response.data], { type: typeof contentType === 'string' ? contentType : undefined });
     const url = window.URL.createObjectURL(blob);
     
     // Open in a new tab
@@ -20,7 +21,8 @@ export const handleDownloadFile = async (fileUrl: string, fileName: string) => {
   try {
     // Fetch the file with the JWT token
     const response = await api.get(fileUrl, { responseType: 'blob' });
-    const blob = new Blob([response.data], { type: response.headers['content-type'] });
+    const contentType = response.headers['content-type'];
+    const blob = new Blob([response.data], { type: typeof contentType === 'string' ? contentType : undefined });
     const url = window.URL.createObjectURL(blob);
     
     // Create a temporary link to trigger download
