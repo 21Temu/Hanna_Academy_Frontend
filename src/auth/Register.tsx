@@ -1,9 +1,9 @@
 import React, { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
-import axios from 'axios';
 import { User, Lock, Mail, Loader2, GraduationCap, ArrowLeft, ShieldAlert, UserCheck, Eye, EyeOff } from 'lucide-react';
 import ThemeToggle from '../components/ThemeToggle';
 import { showMessage } from '../components/modalService';
+import api from '../api/client';
 
 export default function Register() {
   const [formData, setFormData] = useState({ 
@@ -24,7 +24,7 @@ export default function Register() {
     setIsLoading(true);
 
     try {
-      await axios.post('http://127.0.0.1:8000/api/auth/register/', formData);
+      await api.post('/auth/register/', formData);
       await showMessage('Registration successful! Please login.', {
         title: 'Registration complete',
       });

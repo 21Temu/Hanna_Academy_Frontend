@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
-import axios from 'axios';
 import { Lock, User, Loader2, GraduationCap, ArrowLeft, ShieldAlert, Eye, EyeOff } from 'lucide-react';
 import ThemeToggle from '../components/ThemeToggle';
+import api from '../api/client';
 
 export default function Login() {
   const [username, setUsername] = useState('');
@@ -22,7 +22,7 @@ export default function Login() {
     setIsLoading(true);
 
     try {
-      const res = await axios.post('http://127.0.0.1:8000/api/token/', { 
+      const res = await api.post('/token/', {
         username, 
         password 
       });
@@ -37,7 +37,7 @@ export default function Login() {
       localStorage.setItem('last_user_activity', String(Date.now()));
       localStorage.removeItem('session_expired_message');
       
-      const profile = await axios.get('http://127.0.0.1:8000/api/auth/profile/', {
+      const profile = await api.get('/auth/profile/', {
         headers: { Authorization: `Bearer ${res.data.access}` }
       });
       
