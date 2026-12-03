@@ -153,6 +153,15 @@ html.dark ::placeholder {
   backdrop-filter: blur(12px);
 }
 
+.hanna-chat {
+  height: min(460px, calc(100dvh - 7rem));
+  animation: hanna-chat-in 220ms ease-out both;
+}
+
+.hanna-chat__messages {
+  min-height: 120px;
+}
+
 .hanna-bot__button {
   position: relative;
   display: grid;
@@ -240,8 +249,14 @@ html.dark ::placeholder {
   to { opacity: 1; transform: translateX(0) translateY(0); }
 }
 
+@keyframes hanna-chat-in {
+  from { opacity: 0; transform: translateY(10px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .hanna-bot__bubble,
+  .hanna-chat,
   .hanna-bot__halo,
   .hanna-bot__icon,
   .hanna-bot__legs i {
