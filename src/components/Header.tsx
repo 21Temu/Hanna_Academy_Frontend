@@ -1,5 +1,6 @@
 import { Link, useNavigate } from 'react-router-dom';
 import { LogOut, Settings, GraduationCap, User } from 'lucide-react';
+import LanguageToggle from './LanguageToggle';
 
 export default function Header() {
   const navigate = useNavigate();
@@ -29,6 +30,7 @@ export default function Header() {
 
         {/* Right Navigation Controls */}
         <div className="flex items-center gap-3">
+          <LanguageToggle />
           {role ? (
             <>
               {/* Profile Card */}

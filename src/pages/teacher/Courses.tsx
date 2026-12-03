@@ -1,7 +1,8 @@
 import { useState, useEffect } from 'react';
-import { Plus, X, Loader2, BookMarked, Circle, CheckCircle, Users, Upload, Video } from 'lucide-react';
+import { Plus, X, Loader2, BookMarked, Circle, CheckCircle, Users, Upload, Video, FileText, ExternalLink, Download } from 'lucide-react';
 import api from '../../api/client';
 import JitsiRoom from '../../components/JitsiRoom';
+import { handleDownloadFile, handleOpenFile } from '../../utils/downloadFile';
 
 export default function TeacherCourses() {
   const [courses, setCourses] = useState<any[]>([]);
@@ -13,7 +14,8 @@ export default function TeacherCourses() {
   const [selectedCourse, setSelectedCourse] = useState<any>(null);
   const [students, setStudents] = useState<any[]>([]);
   const [isStudentsModalOpen, setIsStudentsModalOpen] = useState(false);
-  const [isUploading, setIsUploading] = useState(false);
+  const [selectedMaterials, setSelectedMaterials] = useState<any>(null);
+  const [uploadingCourseId, setUploadingCourseId] = useState<number | null>(null);
 
   // Message Modal State
   const [messageModal, setMessageModal] = useState<{ title: string; message: string } | null>(null);
@@ -32,7 +34,7 @@ export default function TeacherCourses() {
       setIsCourseModalOpen(false);
       setNewCourse({ title: '', description: '' });
       fetchCourses();
-    } catch (err) {
+    } catch {
       setMessageModal({ title: 'Error', message: 'Failed to create course.' });
     } finally {
       setIsCreatingCourse(false);
@@ -59,24 +61,24 @@ export default function TeacherCourses() {
     setStudents(res.data);
   };
 
-  const uploadMaterial = async (e: React.ChangeEvent<HTMLInputElement>) => {
+  const uploadMaterial = async (e: React.ChangeEvent<HTMLInputElement>, course: any) => {
     const file = e.target.files?.[0];
-    if (!file || !selectedCourse) return;
+    if (!file) return;
 
     const formData = new FormData();
     formData.append('file', file);
     formData.append('title', file.name);
-    formData.append('course', selectedCourse.id.toString());
+    formData.append('course', course.id.toString());
 
-    setIsUploading(true);
+    setUploadingCourseId(course.id);
     try {
       await api.post('/upload-material/', formData, { headers: { 'Content-Type': 'multipart/form-data' } });
       setMessageModal({ title: 'Success', message: 'File uploaded!' });
-      fetchCourses();
-    } catch (err) {
+      await fetchCourses();
+    } catch {
       setMessageModal({ title: 'Error', message: 'Upload failed.' });
     } finally {
-      setIsUploading(false);
+      setUploadingCourseId(null);
       e.target.value = '';
     }
   };
@@ -118,9 +120,16 @@ export default function TeacherCourses() {
                   <button onClick={() => viewStudents(c)} className="w-full bg-slate-100 hover:bg-slate-200 text-slate-700 py-2.5 rounded-xl font-bold text-xs flex justify-center items-center gap-1 transition-colors">
                     <Users size={14}/> Students
                   </button>
-                  <label className="w-full bg-blue-50 hover:bg-blue-100 text-blue-700 py-2.5 rounded-xl font-bold text-xs flex justify-center items-center gap-1 cursor-pointer transition-colors">
-                    {isUploading && selectedCourse?.id === c.id ? <Loader2 size={14} className="animate-spin"/> : <Upload size={14}/>} Materials
-                    <input type="file" className="hidden" onChange={(e) => { setSelectedCourse(c); uploadMaterial(e); }} />
+                  <button
+                    type="button"
+                    onClick={() => setSelectedMaterials(c)}
+                    className="w-full bg-indigo-50 hover:bg-indigo-100 text-indigo-700 py-2.5 rounded-xl font-bold text-xs flex justify-center items-center gap-1 transition-colors"
+                  >
+                    <FileText size={14}/> Materials ({c.materials?.length || 0})
+                  </button>
+                  <label className="col-span-2 w-full bg-blue-50 hover:bg-blue-100 text-blue-700 py-2.5 rounded-xl font-bold text-xs flex justify-center items-center gap-1 cursor-pointer transition-colors">
+                    {uploadingCourseId === c.id ? <Loader2 size={14} className="animate-spin"/> : <Upload size={14}/>} Upload Material
+                    <input type="file" className="hidden" disabled={uploadingCourseId !== null} onChange={(e) => { void uploadMaterial(e, c); }} />
                   </label>
                 </div>
               </div>
@@ -154,6 +163,54 @@ export default function TeacherCourses() {
                     <p className="text-xs text-slate-500">{enr.student_details?.email || 'No email'}</p>
                   </div>
                   <span className="text-[10px] font-bold bg-blue-100 text-blue-700 px-2 py-1 rounded-full">STUDENT</span>
+                </div>
+              ))}
+            </div>
+          )}
+        </Modal>
+      )}
+
+      {selectedMaterials && (
+        <Modal
+          title={`Materials: ${selectedMaterials.title}`}
+          onClose={() => setSelectedMaterials(null)}
+        >
+          {!selectedMaterials.materials?.length ? (
+            <p className="py-6 text-center text-sm text-slate-500">
+              No materials uploaded for this course yet.
+            </p>
+          ) : (
+            <div className="max-h-[60vh] space-y-3 overflow-y-auto">
+              {selectedMaterials.materials.map((material: any) => (
+                <div
+                  key={material.id}
+                  className="flex items-center justify-between gap-3 rounded-xl border border-slate-100 bg-slate-50 p-3"
+                >
+                  <div className="flex min-w-0 items-center gap-3">
+                    <span className="rounded-lg bg-blue-100 p-2 text-blue-700"><FileText size={16} /></span>
+                    <div className="min-w-0">
+                      <p className="truncate text-sm font-bold text-slate-800">{material.title}</p>
+                      <p className="text-[11px] text-slate-400">
+                        Uploaded {new Date(material.uploaded_at).toLocaleDateString()}
+                      </p>
+                    </div>
+                  </div>
+                  <div className="flex shrink-0 gap-2">
+                    <button
+                      type="button"
+                      onClick={() => void handleOpenFile(material.file)}
+                      className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-2 text-[10px] font-bold text-slate-600 hover:bg-slate-100"
+                    >
+                      <ExternalLink size={12} /> Open
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => void handleDownloadFile(material.file, material.title)}
+                      className="inline-flex items-center gap-1 rounded-lg bg-blue-600 px-2.5 py-2 text-[10px] font-bold text-white hover:bg-blue-700"
+                    >
+                      <Download size={12} /> Save
+                    </button>
+                  </div>
                 </div>
               ))}
             </div>

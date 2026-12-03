@@ -3,6 +3,7 @@ import axios from "axios";
 import { Link } from "react-router-dom";
 import { API_BASE_URL } from "../api/client";
 import ThemeToggle from "../components/ThemeToggle";
+import LanguageToggle from "../components/LanguageToggle";
 import { 
   BookOpen, 
   Video, 
@@ -10,8 +11,7 @@ import {
   Sparkles, 
   ArrowRight, 
   GraduationCap,
-  UserRound,
-  Database
+  UserRound
 } from "lucide-react";
 
 type HomepageStats = {
@@ -70,6 +70,7 @@ export default function Homepage() {
         </Link>
 
         <div className="flex items-center gap-3">
+          <LanguageToggle />
           <ThemeToggle />
           <Link
             to="/login"
@@ -135,10 +136,6 @@ export default function Homepage() {
         <div className="mt-16 w-full max-w-4xl border-t border-slate-100 pt-10">
           <div className="mb-5 flex flex-wrap items-center justify-center gap-3 sm:justify-between">
             <h2 className="text-sm font-bold uppercase tracking-wider text-slate-600">Hanna Academy totals</h2>
-            <span className="inline-flex items-center gap-2 rounded-full bg-blue-50 px-3 py-1.5 text-xs font-semibold text-blue-700">
-              <Database className="h-4 w-4" />
-              Counts from the database
-            </span>
           </div>
           <div className="grid grid-cols-1 gap-4 text-center sm:grid-cols-3" aria-live="polite">
             {statCards.map(stat => (

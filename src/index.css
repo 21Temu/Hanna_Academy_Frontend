@@ -136,3 +136,115 @@ html.dark select {
 html.dark ::placeholder {
   color: #94a3b8;
 }
+
+.hanna-bot {
+  text-decoration: none;
+}
+
+.hanna-bot__bubble {
+  position: relative;
+  margin-bottom: 12px;
+  border: 1px solid rgb(219 234 254 / 0.9);
+  border-radius: 18px 18px 4px 18px;
+  background: rgb(255 255 255 / 0.96);
+  padding: 10px 14px;
+  box-shadow: 0 12px 32px rgb(15 23 42 / 0.14);
+  animation: hanna-bubble-in 450ms ease-out both;
+  backdrop-filter: blur(12px);
+}
+
+.hanna-bot__button {
+  position: relative;
+  display: grid;
+  width: 62px;
+  height: 62px;
+  place-items: center;
+  border: 1px solid rgb(255 255 255 / 0.35);
+  border-radius: 22px;
+  background: linear-gradient(145deg, #2563eb, #4f46e5 70%, #7c3aed);
+  color: white;
+  box-shadow: 0 16px 36px rgb(37 99 235 / 0.38);
+  transition: transform 200ms ease, box-shadow 200ms ease;
+}
+
+.hanna-bot:hover .hanna-bot__button {
+  transform: translateY(-4px) scale(1.04);
+  box-shadow: 0 20px 42px rgb(37 99 235 / 0.48);
+}
+
+.hanna-bot__halo {
+  position: absolute;
+  inset: -5px;
+  border: 1px solid rgb(96 165 250 / 0.5);
+  border-radius: 25px;
+  animation: hanna-halo 2.4s ease-out infinite;
+}
+
+.hanna-bot__icon {
+  position: relative;
+  z-index: 1;
+  width: 52px;
+  height: 56px;
+  overflow: visible;
+  animation: hanna-bot-bob 650ms ease-in-out infinite alternate;
+}
+
+.hanna-bot__legs {
+  position: absolute;
+  bottom: 5px;
+  display: flex;
+  gap: 7px;
+}
+
+.hanna-bot__legs i {
+  width: 8px;
+  height: 5px;
+  border-radius: 0 0 5px 5px;
+  background: #bfdbfe;
+  transform-origin: top center;
+  animation: hanna-bot-walk 300ms ease-in-out infinite alternate;
+}
+
+.hanna-bot__legs i:last-child {
+  animation-delay: 150ms;
+}
+
+.hanna-bot__status {
+  position: absolute;
+  right: 7px;
+  top: 7px;
+  width: 8px;
+  height: 8px;
+  border: 2px solid #4338ca;
+  border-radius: 50%;
+  background: #4ade80;
+}
+
+@keyframes hanna-bot-bob {
+  from { transform: translateY(1px) rotate(-3deg); }
+  to { transform: translateY(-3px) rotate(3deg); }
+}
+
+@keyframes hanna-bot-walk {
+  from { transform: rotate(-24deg) translateX(-1px); }
+  to { transform: rotate(24deg) translateX(1px); }
+}
+
+@keyframes hanna-halo {
+  0% { opacity: 0.7; transform: scale(0.94); }
+  80%, 100% { opacity: 0; transform: scale(1.22); }
+}
+
+@keyframes hanna-bubble-in {
+  from { opacity: 0; transform: translateX(12px) translateY(4px); }
+  to { opacity: 1; transform: translateX(0) translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hanna-bot__bubble,
+  .hanna-bot__halo,
+  .hanna-bot__icon,
+  .hanna-bot__legs i {
+    animation: none;
+  }
+}

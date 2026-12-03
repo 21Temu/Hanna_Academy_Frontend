@@ -22,6 +22,7 @@ import TeacherExams from "./pages/teacher/Exams";
 import TeacherSystemSettings from "./pages/teacher/SystemSettings";
 import TeacherPayments from "./pages/teacher/Payments";
 import AcademicHub from "./pages/AcademicHub";
+import FloatingAssistant from "./components/FloatingAssistant";
 
 import { LayoutDashboard, BookOpen, Award, Users, FileText, Settings2, CreditCard, Sparkles, Bell, CalendarDays } from 'lucide-react';
 
@@ -80,6 +81,7 @@ function App() {
           <Route path="ai" element={<AIAssistant role="teacher" />} />
         </Route>
       </Routes>
+      <FloatingAssistant />
     </BrowserRouter>
   );
 }

@@ -3,6 +3,7 @@ import { Link, useLocation, Outlet, useNavigate, Navigate } from 'react-router-d
 import { Menu, X, GraduationCap, LogOut, PanelLeftClose, PanelLeftOpen, Settings, Loader2, Bell } from 'lucide-react';
 import api from '../api/client';
 import ThemeToggle from '../components/ThemeToggle';
+import LanguageToggle from '../components/LanguageToggle';
 
 export default function DashboardLayout({ role, navItems }: { role: 'student' | 'teacher', navItems: any[] }) {
   const [isCollapsed, setIsCollapsed] = useState(false);
@@ -270,6 +271,7 @@ export default function DashboardLayout({ role, navItems }: { role: 'student' | 
         <header className="bg-white border-b border-slate-200 px-6 py-4 flex justify-between items-center sticky top-0 z-30">
           <button onClick={() => setMobileOpen(true)} className="lg:hidden text-slate-600"><Menu size={24} /></button>
           <div className="flex items-center gap-4 ml-auto">
+            <LanguageToggle />
             <ThemeToggle />
             <span className="text-sm font-bold text-slate-700 hidden sm:block">Hello, {name}</span>
             {(role === 'teacher' || studentActivated === true) && (
